@@ -421,37 +421,135 @@
       let botAnimId = null;
 
       const opponentSpeeds = {
-        mobi: 0.5,
+        mobi: 0.8,
         timmy: 3.2
       };
 
+      // Realistic Curved Letter Definitions (Linear & Quadratic Beziers)
       const letterPaths = {
-        'A': [[[160,80],[80,300]], [[160,80],[240,300]], [[110,210],[210,210]]],
-        'B': [[[100,80],[100,300]], [[100,80],[200,80],[200,180],[100,180]], [[100,180],[210,180],[210,300],[100,300]]],
-        'C': [[[230,110],[140,80],[90,190],[140,300],[230,270]]],
-        'D': [[[100,80],[100,300]], [[100,80],[220,130],[220,250],[100,300]]],
-        'E': [[[100,80],[100,300]], [[100,80],[220,80]], [[100,190],[200,190]], [[100,300],[220,300]]],
-        'F': [[[100,80],[100,300]], [[100,80],[220,80]], [[100,190],[200,190]]],
-        'G': [[[230,110],[140,80],[90,190],[140,300],[220,300],[220,200],[170,200]]],
-        'H': [[[100,80],[100,300]], [[220,80],[220,300]], [[100,190],[220,190]]],
-        'I': [[[110,80],[210,80]], [[160,80],[160,300]], [[110,300],[210,300]]],
-        'J': [[[120,80],[220,80]], [[170,80],[170,250],[120,300],[90,260]]],
-        'K': [[[100,80],[100,300]], [[210,80],[100,190]], [[130,160],[210,300]]],
-        'L': [[[100,80],[100,300]], [[100,300],[220,300]]],
-        'M': [[[90,300],[90,80]], [[90,80],[160,220]], [[160,220],[230,80]], [[230,80],[230,300]]],
-        'N': [[[100,300],[100,80]], [[100,80],[220,300]], [[220,300],[220,80]]],
-        'O': [[[160,80],[90,190],[160,300],[230,190],[160,80]]],
-        'P': [[[100,80],[100,300]], [[100,80],[210,80],[210,190],[100,190]]],
-        'Q': [[[160,80],[90,190],[160,300],[230,190],[160,80]], [[180,240],[230,300]]],
-        'R': [[[100,80],[100,300]], [[100,80],[210,80],[210,190],[100,190]], [[140,190],[210,300]]],
-        'S': [[[220,110],[150,80],[100,140],[220,230],[150,300],[90,270]]],
-        'T': [[[90,80],[230,80]], [[160,80],[160,300]]],
-        'U': [[[100,80],[100,240],[160,300],[220,240],[220,80]]],
-        'V': [[[90,80],[160,300]], [[160,300],[230,80]]],
-        'W': [[[80,80],[120,300]], [[120,300],[160,180]], [[160,180],[200,300]], [[200,300],[240,80]]],
-        'X': [[[90,80],[230,300]], [[230,80],[90,300]]],
-        'Y': [[[90,80],[160,190]], [[230,80],[160,190]], [[160,190],[160,300]]],
-        'Z': [[[90,80],[230,80]], [[230,80],[90,300]], [[90,300],[230,300]]]
+        'A': [
+          { type: 'line', points: [[160,70],[75,310]] },
+          { type: 'line', points: [[160,70],[245,310]] },
+          { type: 'line', points: [[110,210],[210,210]] }
+        ],
+        'B': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'quad', points: [[100,70],[210,70],[210,180],[100,180]] },
+          { type: 'quad', points: [[100,180],[225,180],[225,310],[100,310]] }
+        ],
+        'C': [
+          { type: 'quad', points: [[230,110],[90,70],[90,310],[230,270]] }
+        ],
+        'D': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'quad', points: [[100,70],[240,190],[240,190],[100,310]] }
+        ],
+        'E': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'line', points: [[100,70],[220,70]] },
+          { type: 'line', points: [[100,190],[200,190]] },
+          { type: 'line', points: [[100,310],[220,310]] }
+        ],
+        'F': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'line', points: [[100,70],[220,70]] },
+          { type: 'line', points: [[100,190],[200,190]] }
+        ],
+        'G': [
+          { type: 'quad', points: [[230,110],[90,70],[90,310],[220,310]] },
+          { type: 'line', points: [[220,310],[220,200]] },
+          { type: 'line', points: [[220,200],[170,200]] }
+        ],
+        'H': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'line', points: [[220,70],[220,310]] },
+          { type: 'line', points: [[100,190],[220,190]] }
+        ],
+        'I': [
+          { type: 'line', points: [[110,70],[210,70]] },
+          { type: 'line', points: [[160,70],[160,310]] },
+          { type: 'line', points: [[110,310],[210,310]] }
+        ],
+        'J': [
+          { type: 'line', points: [[120,70],[220,70]] },
+          { type: 'line', points: [[170,70],[170,250]] },
+          { type: 'quad', points: [[170,250],[170,310],[90,310],[90,250]] }
+        ],
+        'K': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'line', points: [[210,70],[100,190]] },
+          { type: 'line', points: [[125,165],[210,310]] }
+        ],
+        'L': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'line', points: [[100,310],[220,310]] }
+        ],
+        'M': [
+          { type: 'line', points: [[85,310],[85,70]] },
+          { type: 'line', points: [[85,70],[160,230]] },
+          { type: 'line', points: [[160,230],[235,70]] },
+          { type: 'line', points: [[235,70],[235,310]] }
+        ],
+        'N': [
+          { type: 'line', points: [[100,310],[100,70]] },
+          { type: 'line', points: [[100,70],[220,310]] },
+          { type: 'line', points: [[220,310],[220,70]] }
+        ],
+        'O': [
+          { type: 'quad', points: [[160,70],[80,70],[80,310],[160,310]] },
+          { type: 'quad', points: [[160,310],[240,310],[240,70],[160,70]] }
+        ],
+        'P': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'quad', points: [[100,70],[220,70],[220,190],[100,190]] }
+        ],
+        'Q': [
+          { type: 'quad', points: [[160,70],[80,70],[80,310],[160,310]] },
+          { type: 'quad', points: [[160,310],[240,310],[240,70],[160,70]] },
+          { type: 'line', points: [[180,240],[230,310]] }
+        ],
+        'R': [
+          { type: 'line', points: [[100,70],[100,310]] },
+          { type: 'quad', points: [[100,70],[220,70],[220,180],[100,180]] },
+          { type: 'line', points: [[140,180],[220,310]] }
+        ],
+        'S': [
+          { type: 'quad', points: [[220,110],[100,60],[100,190],[160,190]] },
+          { type: 'quad', points: [[160,190],[220,190],[220,320],[100,270]] }
+        ],
+        'T': [
+          { type: 'line', points: [[90,70],[230,70]] },
+          { type: 'line', points: [[160,70],[160,310]] }
+        ],
+        'U': [
+          { type: 'line', points: [[100,70],[100,230]] },
+          { type: 'quad', points: [[100,230],[100,310],[220,310],[220,230]] },
+          { type: 'line', points: [[220,230],[220,70]] }
+        ],
+        'V': [
+          { type: 'line', points: [[90,70],[160,310]] },
+          { type: 'line', points: [[160,310],[230,70]] }
+        ],
+        'W': [
+          { type: 'line', points: [[80,70],[115,310]] },
+          { type: 'line', points: [[115,310],[160,180]] },
+          { type: 'line', points: [[160,180],[205,310]] },
+          { type: 'line', points: [[205,310],[240,70]] }
+        ],
+        'X': [
+          { type: 'line', points: [[90,70],[230,310]] },
+          { type: 'line', points: [[230,70],[90,310]] }
+        ],
+        'Y': [
+          { type: 'line', points: [[90,70],[160,190]] },
+          { type: 'line', points: [[230,70],[160,190]] },
+          { type: 'line', points: [[160,190],[160,310]] }
+        ],
+        'Z': [
+          { type: 'line', points: [[90,70],[230,70]] },
+          { type: 'line', points: [[230,70],[90,310]] },
+          { type: 'line', points: [[90,310],[230,310]] }
+        ]
       };
 
       // UI Elements
@@ -562,24 +660,38 @@
         ctx.clearRect(0, 0, 320, 380);
         const strokes = letterPaths[letter] || [];
 
+        // Outer white guiding stroke
         ctx.strokeStyle = '#e2e8f0';
         ctx.lineWidth = 32;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         for (const stroke of strokes) {
           ctx.beginPath();
-          ctx.moveTo(stroke[0][0], stroke[0][1]);
-          for (let i = 1; i < stroke.length; i++) ctx.lineTo(stroke[i][0], stroke[i][1]);
+          const pts = stroke.points;
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          if (stroke.type === 'line') {
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          } else if (stroke.type === 'quad') {
+            ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+            if (pts[3]) ctx.lineTo(pts[3][0], pts[3][1]);
+          }
           ctx.stroke();
         }
 
+        // Inner dotted line
         ctx.strokeStyle = '#475569';
         ctx.lineWidth = 4;
         ctx.setLineDash([8, 10]);
         for (const stroke of strokes) {
           ctx.beginPath();
-          ctx.moveTo(stroke[0][0], stroke[0][1]);
-          for (let i = 1; i < stroke.length; i++) ctx.lineTo(stroke[i][0], stroke[i][1]);
+          const pts = stroke.points;
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          if (stroke.type === 'line') {
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          } else if (stroke.type === 'quad') {
+            ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+            if (pts[3]) ctx.lineTo(pts[3][0], pts[3][1]);
+          }
           ctx.stroke();
         }
         ctx.setLineDash([]);
@@ -590,18 +702,29 @@
         const strokes = letterPaths[letter] || [];
 
         for (const stroke of strokes) {
-          for (let i = 0; i < stroke.length - 1; i++) {
-            const p1 = stroke[i];
-            const p2 = stroke[i+1];
-            const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
-            const steps = Math.max(5, Math.floor(dist / 12));
+          const pts = stroke.points;
+          if (stroke.type === 'line') {
+            for (let i = 0; i < pts.length - 1; i++) {
+              const p1 = pts[i];
+              const p2 = pts[i+1];
+              const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+              const steps = Math.max(8, Math.floor(dist / 10));
 
+              for (let s = 0; s <= steps; s++) {
+                const ratio = s / steps;
+                currentCheckpoints.push({
+                  x: Math.round(p1[0] + (p2[0] - p1[0]) * ratio),
+                  y: Math.round(p1[1] + (p2[1] - p1[1]) * ratio)
+                });
+              }
+            }
+          } else if (stroke.type === 'quad') {
+            const steps = 25;
             for (let s = 0; s <= steps; s++) {
-              const ratio = s / steps;
-              currentCheckpoints.push({
-                x: Math.round(p1[0] + (p2[0] - p1[0]) * ratio),
-                y: Math.round(p1[1] + (p2[1] - p1[1]) * ratio)
-              });
+              const t = s / steps;
+              const x = Math.round((1 - t) * (1 - t) * pts[0][0] + 2 * (1 - t) * t * pts[1][0] + t * t * pts[2][0]);
+              const y = Math.round((1 - t) * (1 - t) * pts[0][1] + 2 * (1 - t) * t * pts[1][1] + t * t * pts[2][1]);
+              currentCheckpoints.push({ x, y });
             }
           }
         }
@@ -626,23 +749,44 @@
 
         for (let s = 0; s < strokes.length; s++) {
           const stroke = strokes[s];
+          const pts = stroke.points;
           botCtx.beginPath();
-          botCtx.moveTo(stroke[0][0], stroke[0][1]);
+          botCtx.moveTo(pts[0][0], pts[0][1]);
 
-          for (let i = 0; i < stroke.length - 1; i++) {
-            const p1 = stroke[i];
-            const p2 = stroke[i+1];
-            const d = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+          if (stroke.type === 'line') {
+            for (let i = 0; i < pts.length - 1; i++) {
+              const p1 = pts[i];
+              const p2 = pts[i+1];
+              const d = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
 
-            if (accumulatedDist + d <= botProgressDistance) {
-              botCtx.lineTo(p2[0], p2[1]);
-              accumulatedDist += d;
-            } else if (accumulatedDist < botProgressDistance) {
-              const remaining = botProgressDistance - accumulatedDist;
-              const ratio = remaining / d;
-              botCtx.lineTo(p1[0] + (p2[0] - p1[0]) * ratio, p1[1] + (p2[1] - p1[1]) * ratio);
-              accumulatedDist += remaining;
-              break;
+              if (accumulatedDist + d <= botProgressDistance) {
+                botCtx.lineTo(p2[0], p2[1]);
+                accumulatedDist += d;
+              } else if (accumulatedDist < botProgressDistance) {
+                const remaining = botProgressDistance - accumulatedDist;
+                const ratio = remaining / d;
+                botCtx.lineTo(p1[0] + (p2[0] - p1[0]) * ratio, p1[1] + (p2[1] - p1[1]) * ratio);
+                accumulatedDist += remaining;
+                break;
+              }
+            }
+          } else if (stroke.type === 'quad') {
+            const steps = 30;
+            let prevX = pts[0][0], prevY = pts[0][1];
+            for (let step = 1; step <= steps; step++) {
+              const t = step / steps;
+              const curX = (1 - t) * (1 - t) * pts[0][0] + 2 * (1 - t) * t * pts[1][0] + t * t * pts[2][0];
+              const curY = (1 - t) * (1 - t) * pts[0][1] + 2 * (1 - t) * t * pts[1][1] + t * t * pts[2][1];
+              const d = Math.hypot(curX - prevX, curY - prevY);
+
+              if (accumulatedDist + d <= botProgressDistance) {
+                botCtx.lineTo(curX, curY);
+                accumulatedDist += d;
+                prevX = curX;
+                prevY = curY;
+              } else {
+                break;
+              }
             }
           }
           botCtx.stroke();
@@ -706,22 +850,23 @@
       playerCanvas.addEventListener('touchend', stopDrawing);
       playerCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); });
 
+      // Checks 100% inner dotted line coverage
       function checkSmartCoverage(ctx) {
         if (!roundActive || currentCheckpoints.length === 0) return false;
 
         const imgData = ctx.getImageData(0, 0, 320, 380);
-        let hitCount = 0;
 
         for (let i = 0; i < currentCheckpoints.length; i++) {
           const cp = currentCheckpoints[i];
           const pixelIdx = (cp.y * 320 + cp.x) * 4;
 
-          if (imgData.data[pixelIdx + 3] > 60) {
-            hitCount++;
+          // Requires ALL points to be touched (alpha channel > 60)
+          if (imgData.data[pixelIdx + 3] <= 60) {
+            return false;
           }
         }
 
-        return (hitCount / currentCheckpoints.length) >= 0.8;
+        return true;
       }
 
       function resetCurrentRound() {
